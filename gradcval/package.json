@@ -12,7 +12,8 @@
   "dependencies": {
     "medtech-ui": "github:MedTechAtUCI/MedTech-UI",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -29,6 +30,7 @@
     "vite": "^8.3.6"
   },
   "allowScripts": {
-    "github:MedTechAtUCI/MedTech-UI#0cd9cd8fd97beb415ce2a80119457f457930d0f8": true
+    "github:MedTechAtUCI/MedTech-UI#0cd9cd8fd97beb415ce2a80119457f457930d0f8": true,
+    "react-router-dom@7.18.7": true
   }
 }
