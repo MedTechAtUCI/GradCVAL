@@ -1,14 +1,13 @@
 import { useNavigate } from "react-router-dom";
-import { useState } from "react"
 import { Button } from "medtech-ui"
+import "./GamePage.css"
 
 export default function GamePage() {
   const navigate = useNavigate();
-  const [answers, setAnswers] = useState()
   return (
-    <main>
-      <h1>Game</h1>
-      <Button onClick={() => navigate("/")}>Back to title</Button>
-    </main>
+    <div className="game-page">
+      <h1 className="title">Which animal does the food belong to?</h1>
+      <Button onClick={() => navigate("/")} className="back">Back to title</Button>
+    </div>
   );
 }

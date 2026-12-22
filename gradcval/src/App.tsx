@@ -14,5 +14,3 @@ export default function App() {
     
   );
 }
-
-// track what they put, correct answer, if it is correct

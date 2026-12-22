@@ -1,0 +1,16 @@
+.title-page {
+    background-image: url("../GradCVAL\ Assets/Background.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.startButton {
+    position: center;
+}
