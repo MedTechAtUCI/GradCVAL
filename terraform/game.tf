@@ -1,6 +1,5 @@
-# ============================================================
-# GradCivo game: start + submit Lambdas
-# ============================================================
+
+# Start + Submit Lambdas
 
 variable "images_bucket" {
   description = "S3 bucket holding the sack images"
@@ -20,7 +19,7 @@ variable "frontend_origins" {
   default     = ["http://localhost:5173"]
 }
 
-# ---------- 1. Zip the three Python files together ----------
+# 1. Zip the three Python files together
 data "archive_file" "game_zip" {
   type        = "zip"
   output_path = "${path.module}/build/game.zip"
@@ -39,7 +38,7 @@ data "archive_file" "game_zip" {
   }
 }
 
-# ---------- 2. Permissions for the game Lambdas ----------
+# 2. Permissions for the game Lambdas
 resource "aws_iam_role" "game_role" {
   name = "gradcval-game-lambda-role"
 
@@ -86,7 +85,7 @@ resource "aws_iam_role_policy" "game_access" {
   })
 }
 
-# ---------- 3. The two Lambdas ----------
+# 3. The two Lambdas
 resource "aws_lambda_function" "start" {
   function_name    = "gradcval-start"
   filename         = data.archive_file.game_zip.output_path
@@ -122,7 +121,7 @@ resource "aws_lambda_function" "submit" {
   }
 }
 
-# ---------- 4. API routes: POST /start and POST /submit ----------
+# 4. API routes: POST /start and POST /submit 
 resource "aws_apigatewayv2_integration" "start" {
   api_id                 = aws_apigatewayv2_api.http_api.id
   integration_type       = "AWS_PROXY"
@@ -166,7 +165,7 @@ resource "aws_lambda_permission" "submit_invoke" {
   source_arn    = "${aws_apigatewayv2_api.http_api.execution_arn}/*/*"
 }
 
-# ---------- 5. URLs for the frontend ----------
+# 5. URLs for the frontend
 output "start_url" {
   value = "${aws_apigatewayv2_api.http_api.api_endpoint}/start"
 }
