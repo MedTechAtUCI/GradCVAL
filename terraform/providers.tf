@@ -95,6 +95,13 @@ resource "aws_lambda_function_url" "url" {
 resource "aws_apigatewayv2_api" "http_api" {
   name          = "python-hello-world-api"
   protocol_type = "HTTP"
+
+  # lets the React app (a different web address) call this API from the browser
+  cors_configuration {
+    allow_origins = var.frontend_origins
+    allow_methods = ["POST", "OPTIONS"]
+    allow_headers = ["content-type"]
+  }
 }
 
 # Connects API Gateway to the Lambda function
