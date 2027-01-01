@@ -1,16 +1,41 @@
 .title-page {
-    background-image: url("../GradCVAL\ Assets/Background.png");
+    background-image: url("/GradCVAL Assets/Background.png");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    position: relative;
+    min-height: 100vh;
+    width: 100%;
     height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
 }
 
-.startButton {
-    position: center;
+.title-image {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    object-fit: contain;
+    transform: translateY(-100px);
+}
+
+.characters-image {
+    display: block;
+    object-fit: contain;
+    max-width: none;
+    height: auto;
+    width: 70%;
+    position: absolute;
+    bottom: 0;
+}
+
+.top-grass {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
 }

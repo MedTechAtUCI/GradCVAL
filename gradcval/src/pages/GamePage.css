@@ -1,5 +1,5 @@
 .game-page {
-    background-image: url("../GradCVAL\ Assets/Background.png");
+    background-image: url("/GradCVAL Assets/Background.png");
     position: relative;
     background-position: center;
     background-size: cover;
@@ -12,8 +12,9 @@
     align-items: center;
 }
 
-.title {
+.question {
     position: fixed;
+    width: 80%;
     top: 0;
     font-size: 60px;
 }
@@ -21,4 +22,27 @@
 .back {
     position: fixed;
     bottom: 0;
+    right: 0;
+}
+
+.characters-image {
+    display: block;
+    object-fit: contain;
+    max-width: none;
+    height: auto;
+    width: 70%;
+    position: absolute;
+    bottom: 0;
+}
+
+.top-grass {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+}
+
+.name-cards {
+    width: 70%;
+    height: auto;
+    
 }
